@@ -10,7 +10,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://invitavale.com/Boda-Primavera-6/">
     <meta property="og:title" content="Fulano & Fulana · ¡Nos casamos!">
-    <meta property="og:description" content="15 de noviembre de 2026 · Te invitamos a celebrar nuestra boda 💍">
+    <meta property="og:description" content="14 de noviembre de 2027 · Te invitamos a celebrar nuestra boda 💍">
     <meta property="og:image" content="https://invitavale.com/Boda-Primavera-6/og-portada.jpg?v=1">
     <meta property="og:image:secure_url" content="https://invitavale.com/Boda-Primavera-6/og-portada.jpg?v=1">
     <meta property="og:image:type" content="image/jpeg">
@@ -20,7 +20,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://invitavale.com/Boda-Primavera-6/og-portada.jpg?v=1">
     <link rel="preload" as="image" href="foto0.jpg">
-    <link rel="stylesheet" href="CCSB.css">
+    <link rel="stylesheet" href="CCSB.css?v=2">
     <link rel="stylesheet" href="regalo-modal.css?v=2">
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
     <style>
@@ -237,7 +237,7 @@
         }
     </style>
 </head>
-<body>
+<body data-iv-fecha="2027-11-14T16:00:00-04:00">
     <div class="main-center">
         <!-- Modal de Bienvenida -->
         <div id="welcomeModal" class="modal-overlay">
@@ -272,7 +272,7 @@
             </div>
             <div class="hero-content">
                 <div class="hero-text">
-                    <div class="date date-hidden" aria-hidden="true">15.11.2026</div>
+                    <div class="date date-hidden" aria-hidden="true">14.11.2027</div>
                     <h1 class="names">Fulano <span class="ampersand">y</span> Fulana</h1>
                     <blockquote class="quote">
                         "Todos somos mortales,<br />
@@ -314,10 +314,23 @@
                 </div>
             </div>
         </section>
+        <!-- Invitado: solo sale con el enlace personal (?i=CODIGO) del panel de Invitavale -->
+        <div class="invitado-section" data-iv-solo="personal" hidden>
+            <div class="pase">
+                <div class="pase-fila">
+                    <p class="pase-num" id="paseNum"></p>
+                    <div class="pase-datos">
+                        <p class="pase-previo" id="paseTag">lugares reservados para</p>
+                        <h2 class="pase-nombre" data-iv="nombre"></h2>
+                    </div>
+                </div>
+                <p class="pase-cierre">Tu presencia es lo más importante. ¡No faltes!</p>
+            </div>
+        </div>
 
         <!-- Ceremony & Celebration -->
-        <div class="section-divider">
-            <img src="separador-girasoles.png" alt="">
+        <div class="section-divider divisor-ola">
+            <img src="ola-a-crema.svg" alt="">
         </div>
         <section class="events-section">
             <div class="events-container">
@@ -329,7 +342,7 @@
                     <h3 class="event-title">Ceremonia</h3>
                     <div class="event-details">
                         <h4>Día</h4>
-                        <p>Domingo 15 de Noviembre - 16:00hs</p>
+                        <p>Domingo 14 de Noviembre - 16:00hs</p>
                         <p class="event-punctuality">Por favor ser puntual</p>
                     </div>
                     <div class="event-details">
@@ -348,7 +361,7 @@
                     <h3 class="event-title">Recepción</h3>
                     <div class="event-details">
                         <h4>Día</h4>
-                        <p>Domingo 15 de Noviembre - 18:00hs</p>
+                        <p>Domingo 14 de Noviembre - 18:00hs</p>
                         <p class="event-punctuality">La recepción sigue a la ceremonia</p>
                     </div>
                     <div class="event-details">
@@ -362,8 +375,8 @@
         </section>
 
         <!-- Photo Gallery -->
-        <div class="section-divider">
-            <img src="separador-girasoles.png" alt="">
+        <div class="section-divider divisor-ola">
+            <img src="ola-a-blanco.svg" alt="">
         </div>
         <section class="gallery-section">
             <div class="gallery-container">
@@ -439,8 +452,8 @@
         </section>
 
         <!-- Gifts -->
-        <div class="section-divider">
-            <img src="separador-girasoles.png" alt="">
+        <div class="section-divider divisor-ola">
+            <img src="ola-a-blanco.svg" alt="">
         </div>
         <section class="gifts-section">
             <div class="gifts-container">
@@ -456,19 +469,20 @@
         </section>
 
         <!-- RSVP -->
-        <div class="section-divider">
-            <img src="separador-girasoles.png" alt="">
+        <div class="section-divider divisor-ola">
+            <img src="ola-a-crema.svg" alt="">
         </div>
         <section class="rsvp-section">
             <div class="rsvp-container">
                 <h2 class="section-title">Confirma tu Asistencia</h2>
-                <p class="section-subtitle">Por favor confirma tu asistencia antes del 1 de Noviembre de 2026</p>
+                <p class="section-subtitle">Comparte este hermoso momento con nosotros</p>
                 
                 <div class="theme-icon theme-icon--ordered">
                         <img src="data:image/webp;base64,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" alt="Formulario de confirmación" loading="lazy" decoding="async">
                     </div>
 
-                <button class="btn-wedding" onclick="confirmAttendance()">Confirmar Asistencia</button>
+                <!-- Confirmación del panel de Invitavale: se dibuja sola -->
+            <div id="iv-confirmar" data-placeholder="Déjanos un mensaje (opcional)"></div>
             </div>
         </section>
 
@@ -480,7 +494,7 @@
             <div class="footer-content">
                 <p>Con amor,</p>
                 <h3>Fulano y Fulana</h3>
-                <p class="footer-date">15 de Noviembre, 2026</p>
+                <p class="footer-date">14 de Noviembre, 2027</p>
             </div>
         </footer>
         </div>
@@ -502,7 +516,8 @@
             } catch(e) {}
         })();
         </script>
-        <script src="JAVAB.js?v=19" defer></script>
+        <script src="JAVAB.js?v=20" defer></script>
         <script src="regalo-modal.js?v=2" defer></script>
+    <script src="https://invitavale.com/Administraci-n/v2/assets/invitacion.js" defer></script>
 </body>
 </html>
