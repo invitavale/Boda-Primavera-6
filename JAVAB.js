@@ -6,94 +6,36 @@ let currentSlide = 0;
 let totalSlides = 0;
 let enableMusic = false;
 
-// Funciones globales para los botones del modal
-function enterWithMusicClick() {
-    // console.log('Función enterWithMusicClick() ejecutada');
-    enableMusic = true;
-    const modal = document.getElementById('welcomeModal');
-    if (modal) {
-        modal.style.display = 'none';
-    }
-
-    // El player se precarga desde DOMContentLoaded (ver loadYouTubeAPI más abajo),
-    // así que si ya está listo llamamos playVideo() de inmediato, dentro del mismo
-    // tick del click. Eso es justo lo que iOS Safari exige para permitir el audio;
-    // si el player se crea o se reproduce de forma asíncrona (fuera del gesto del
-    // usuario), iOS lo bloquea en silencio y por eso antes no sonaba en iPhone.
-    if (playerReady && player) {
-        document.getElementById('musicPlayer').style.display = 'block';
-        player.unMute();
-        player.setVolume(100);
-        player.playVideo();
-        isPlaying = true;
-        updateMusicIcon();
-        // En iOS/Safari a veces el primer playVideo() no arranca el audio
-        // aunque sí "conecta" el gesto; reintentamos una vez, todavía
-        // dentro del mismo ciclo de interacción del usuario.
-        setTimeout(() => {
-            if (player && typeof player.getPlayerState === 'function' && player.getPlayerState() !== 1) {
-                player.unMute();
-                player.playVideo();
-            }
-        }, 300);
-    }
-    // Si el player todavía no está listo (conexión lenta), onPlayerReady se
-    // encarga de reproducir apenas termine de inicializar.
-}
-
-function enterWithoutMusicClick() {
-    // console.log('Función enterWithoutMusicClick() ejecutada');
-    enableMusic = false;
-    const modal = document.getElementById('welcomeModal');
-    if (modal) {
-        modal.style.display = 'none';
-    }
-}
-
-// Función para configurar los botones directamente
-function setupModalButtons() {
-    const enterWithMusic = document.getElementById('enterWithMusic');
-    const enterWithoutMusic = document.getElementById('enterWithoutMusic');
-    const modal = document.getElementById('welcomeModal');
-
-    // console.log('Configurando botones del modal...', { enterWithMusic, enterWithoutMusic, modal });
-
-    if (enterWithMusic) {
-        enterWithMusic.onclick = function() {
-            // console.log('Botón CON música clickeado');
-            enableMusic = true;
-            if (modal) {
-                modal.style.display = 'none';
-            }
-            // Mismo arreglo que en enterWithMusicClick: reproducir de forma
-            // síncrona dentro del click si el player ya está precargado.
-            if (playerReady && player) {
-                const musicPlayer = document.getElementById('musicPlayer');
-                if (musicPlayer) musicPlayer.style.display = 'block';
-                player.unMute();
-                player.setVolume(100);
-                player.playVideo();
-                isPlaying = true;
-                updateMusicIcon();
-                setTimeout(() => {
-                    if (player && typeof player.getPlayerState === 'function' && player.getPlayerState() !== 1) {
-                        player.unMute();
-                        player.playVideo();
-                    }
-                }, 300);
-            }
-        };
-    }
-
-    if (enterWithoutMusic) {
-        enterWithoutMusic.onclick = function() {
-            // console.log('Botón SIN música clickeado');
-            enableMusic = false;
-            if (modal) {
-                modal.style.display = 'none';
-            }
-        };
-    }
+// Entrada animada (tinta.js): el mismo toque que abre las flores arranca la
+// música. playVideo() se llama dentro del toque, que es lo que exige iPhone;
+// por eso el player se precarga desde el inicio.
+function initializeEntrada() {
+    const intro = document.getElementById('introVideo');
+    if (!intro) return;
+    intro.addEventListener('tinta:abre', () => {
+        enableMusic = true;
+        if (playerReady && player) {
+            player.unMute();
+            player.setVolume(100);
+            player.playVideo();
+            isPlaying = true;
+            updateMusicIcon();
+            // En iPhone a veces el primer playVideo() no arranca: se reintenta una vez.
+            setTimeout(() => {
+                if (player && typeof player.getPlayerState === 'function' && player.getPlayerState() !== 1) {
+                    player.unMute();
+                    player.playVideo();
+                }
+            }, 300);
+        }
+        // Si el player aún no está listo (conexión lenta), onPlayerReady lo reproduce.
+    });
+    intro.addEventListener('tinta:fin', () => {
+        intro.remove();
+        document.documentElement.classList.remove('tinta-activa');
+        const musicPlayer = document.getElementById('musicPlayer');
+        if (musicPlayer) musicPlayer.style.display = 'block';
+    });
 }
 
 // Inicializar cuando el DOM esté listo
@@ -101,27 +43,13 @@ document.addEventListener('DOMContentLoaded', function() {
     // console.log('DOM cargado, inicializando...');
     initializeCountdown();
     initializeCarousel();
-    setupModalButtons();
-
-    // Mostrar el modal de bienvenida para elegir con/sin música
-    const modal = document.getElementById('welcomeModal');
-    if (modal) {
-        modal.style.display = 'flex';
-    }
+    initializeEntrada();
 
     // Se precarga el player de YouTube desde el inicio (no en el click) para
     // que playVideo() pueda ejecutarse de forma síncrona dentro del gesto del
-    // usuario en enterWithMusicClick(). Esto es lo que exige iOS Safari.
+    // usuario al abrir la entrada. Esto es lo que exige iOS Safari.
     loadYouTubeAPI();
 });
-
-// También configurar cuando la página esté completamente cargada
-window.addEventListener('load', function() {
-    // console.log('Ventana completamente cargada');
-    setupModalButtons();
-});
-
-
 
 // Cargar la API de YouTube
 function loadYouTubeAPI() {
@@ -173,7 +101,6 @@ function onPlayerReady(event) {
     // player terminara de inicializar (ej. conexión lenta). Lo reproducimos
     // apenas esté listo.
     if (enableMusic && !isPlaying) {
-        if (musicPlayer) musicPlayer.style.display = 'block';
         event.target.unMute();
         event.target.setVolume(100);
         event.target.playVideo();
