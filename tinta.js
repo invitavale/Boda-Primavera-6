@@ -111,7 +111,7 @@ function pintar(){const n=t0<0?-1:T-t0;gl.viewport(0,0,cv.width,cv.height);gl.cl
   f('uP',n<0?0:n*.80);const fin=.36+Math.hypot(asp*.5*1.12,.62*.80),k=sat((n-1.75)/2.3),s=k<=0?0:.02+(fin+.02)*(.55*k+.45*k*k*k),k2=sat((n-2.75)/2.0);f('uS',s);f('uS2',.02+(fin+.10)*k2*(.35+.65*k2)-(k2?0:9));
   const A=new Float32Array(NF*4);flores.slice(0,NF).forEach((q,i)=>A.set([q[0],q[1],q[2],.05*[1,2,0,3,4,1][i%6]],i*4));gl.uniform4fv(P.u('uF[0]'),A);gl.bindVertexArray(vQ);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 let ant=0,len=0,cu=0;const prueba=location.hash==='#prueba';
-function cuadro(k){if(prueba)return;const dt=Math.min(.05,(k-ant)/1000||.016);ant=k;avanza(dt);pintar();len+=dt;if(++cu===30){if(len/cu>.024&&cal>.55){cal*=.8;medir()}len=cu=0}
+function cuadro(k){if(prueba)return;const dt=Math.min(.05,(k-ant)/1000||.016);ant=k;avanza(dt);pintar();len+=dt;if(++cu===30){if(len/cu>.024&&cal>.55){cal*=.8;medir();pintar()}len=cu=0}
   if(t0>=0&&T-t0>FINZ){avisa('tinta:fin');return}requestAnimationFrame(cuadro)}
 function abrir(){if(T<.5||t0>=0)return;t0=T;esc.classList.add('abierto');avisa('tinta:abre')}
 function reinicio(){T=0;t0=-1;Dp=0;portada=false;esc.classList.remove('abierto','ido','listo')}
